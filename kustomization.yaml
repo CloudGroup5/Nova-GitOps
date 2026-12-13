@@ -1,0 +1,4 @@
+# Empty bootstrap entry point. Argo CD applications are added after the PaaS bootstrap is configured.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []

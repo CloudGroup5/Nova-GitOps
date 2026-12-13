@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: group5-test
+resources:
+  - ../../base
+  - ../../data
+
+images:
+  - name: nova-api
+    newName: ghcr.io/cloudgroup5/nova-api
+    newTag: sha-b0ae9fa417714192ed05ea69b757066bfdfa4bcd
+  - name: nova-worker
+    newName: ghcr.io/cloudgroup5/nova-worker
+    newTag: sha-b0ae9fa417714192ed05ea69b757066bfdfa4bcd

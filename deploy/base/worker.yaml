@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nova-worker
+  labels:
+    app.kubernetes.io/part-of: nova
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nova-worker
+  template:
+    metadata:
+      labels:
+        app: nova-worker
+        app.kubernetes.io/part-of: nova
+    spec:
+      serviceAccountName: nova-backend
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: nova-worker:unpublished
+          envFrom:
+            - secretRef:
+                name: nova-runtime
+          env:
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: temporary
+              mountPath: /tmp
+            - name: postgres-ca
+              mountPath: /etc/nova/postgres
+              readOnly: true
+      volumes:
+        - name: temporary
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: postgres-ca
+          secret:
+            secretName: nova-postgres-ca
+            items:
+              - key: ca.crt
+                path: postgres-ca.crt
