@@ -12,7 +12,17 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: group5-nova
+  ignoreDifferences:
+    - group: ""
+      kind: ServiceAccount
+      name: nova-backend
+      namespace: group5-nova
+      jqPathExpressions:
+        - '.imagePullSecrets[]? | select(.name | startswith("nova-backend-dockercfg-"))'
+        - '.secrets[]? | select(.name | startswith("nova-backend-dockercfg-"))'
   syncPolicy:
+    syncOptions:
+      - RespectIgnoreDifferences=true
     automated:
       prune: false
       selfHeal: true
