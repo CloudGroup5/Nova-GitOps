@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nova
+  namespace: group5-argocd
+spec:
+  project: paas-group5
+  source:
+    repoURL: https://github.com/CloudGroup5/Nova-GitOps.git
+    targetRevision: main
+    path: deploy/overlays/nova
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: group5-nova
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
