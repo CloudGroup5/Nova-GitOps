@@ -7,7 +7,6 @@ OpenShift configuration for [Nova](https://github.com/CloudGroup5/Nova). Applica
 - `deploy/base/`: API, worker and networking.
 - `deploy/data/`: PostgreSQL and RabbitMQ.
 - `deploy/overlays/nova/`: release selection for `group5-nova`.
-- `deploy/overlays/test/`: existing manual environment in `group5-test`.
 - `applications/nova.yaml`: Argo CD Application, loaded by the root Kustomization.
 
 ## Argo CD
@@ -28,4 +27,4 @@ oc get pods -n group5-nova
 oc get route nova-api -n group5-nova
 ```
 
-The first deployment creates a separate database and storage in `group5-nova`. Existing test data and workloads in `group5-test` are not moved or deleted.
+NOVA runs in `group5-nova`. The old NOVA deployment, storage and backup bucket claim in `group5-test` have been removed.
