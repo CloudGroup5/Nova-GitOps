@@ -17,7 +17,7 @@ Before pushing the initial setup, create `nova-postgres-auth`, `nova-rabbitmq-au
 
 ## New release
 
-After Nova CI publishes both images, update their exact `sha-<commit>` tags in `deploy/overlays/nova/kustomization.yaml`, review, commit and push to `main`. Argo CD deploys automatically and repairs manual configuration changes. Automatic pruning is initially disabled. Argo CD does not update image tags itself.
+After Nova CI publishes both images, it opens a release PR updating their tags in `deploy/overlays/nova/kustomization.yaml` (requires `NOVA_GITOPS_TOKEN` in Nova). Review and merge the PR into `main`; Argo CD deploys automatically. Tags can also be updated manually. Automatic pruning is initially disabled. Argo CD does not update image tags itself.
 
 Check the deployment:
 
