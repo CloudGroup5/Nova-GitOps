@@ -8,7 +8,7 @@ resources:
 images:
   - name: nova-api
     newName: ghcr.io/cloudgroup5/nova-api
-    newTag: sha-1f9e2cc7c03694dcc9ae9b598a4784405eb2099d
+    newTag: sha-cc349631200576cdc7b901e406fe40fa6742ee94
   - name: nova-worker
     newName: ghcr.io/cloudgroup5/nova-worker
-    newTag: sha-1f9e2cc7c03694dcc9ae9b598a4784405eb2099d
+    newTag: sha-cc349631200576cdc7b901e406fe40fa6742ee94
